@@ -1,23 +1,23 @@
-# One image: 6 December 2026
+# The world in one page: 6 December 2026
 
 [![News image bounty](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206)
 [![Rank](https://make.fun/badge/news-image-20261206/brianchang0215-ai/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206)
 [![Reward](https://make.fun/badge/news-image-20261206/brianchang0215-ai/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206)
 
-One broadsheet page holding the world news of Sunday 6 December 2026: three lead stories, six supporting stories and nine short briefs, eighteen items in total. Every item was checked against reporting dated that day, and the footer on the page notes the reporting dates for the October satellite test, the 5 December Gambia vote and the late 4 December tunnel fire.
+This repository holds a single broadsheet-style page that sums up the world news of Sunday, 6 December 2026. It carries eighteen stories in all: three lead stories, six longer supporting stories, and nine short briefs. Each story was matched to reporting from that day, and the page's footer is explicit about the three items whose reporting dates differ: the October satellite test, the Gambian vote on 5 December, and the tunnel fire late on 4 December.
 
-The lead stories are the firing-squad execution of the Fort Hood gunman at Fort Hood, the overnight Ukrainian strike on the Redkino missile-fuel plant in Tver, and the F-16 that came down near the Strait of Hormuz with its pilot rescued and the cause still disputed. The supporting stories cover the Gaza storms that flooded 103,630 tents, the reported Chinese satellite weapon test, the attack on Barrick's Reko Diq copper mine in Pakistan, Nvidia delaying its quarterly filing, France halving Russian tourist visas in 2027, and the Gambia election awaiting results.
+The three lead stories are the execution by firing squad of the Fort Hood gunman, Ukraine's overnight strike on a missile-fuel plant at Redkino in Tver, and the F-16 lost near the Strait of Hormuz, whose pilot was rescued while the cause remains disputed. The supporting stories are the storms flooding tents across Gaza, a reported Chinese satellite weapon test, the deadly attack on the Reko Diq copper mine in Pakistan, Nvidia putting off its quarterly filing, France cutting Russian tourist visas in half for 2027, and Gambia's election with results still awaited.
 
-The briefs run from the Fujian tunnel fire and the TSMC Arizona figures to the MI6 chief's warning, the missile bound for Riyadh, Bitcoin below $42,000, President Lula's skin lesion removal, the New York march for a chef killed in a subway attack, Manchester United ending their winless run, and Elon Musk's father in intensive care in Rome.
+The briefs cover the Fujian tunnel fire, TSMC's Arizona plant figures, the MI6 chief's warning about Russian losses and AI weapons, a missile aimed at Riyadh, Bitcoin under $42,000, the removal of a cancerous skin lesion from President Lula, a New York march for a chef killed in a subway attack, Manchester United's win that ended an eleven-match winless run, and Elon Musk's father in intensive care in Rome.
 
-## Running it
+## How to run it
 
-The picture is stored beside this program as `entry.png.b64`. Running `main.py` decodes it and writes the PNG to `/output/entry.png`. It reads nothing besides the bundled file and writes nothing else. It needs no network access and no third-party packages. Running it twice writes the same bytes both times: a 1024 by 1024 PNG of 184,555 bytes.
+The PNG itself is stored here as base64 text in `entry.png.b64`. Run `main.py` and it decodes that text and writes the picture to `/output/entry.png`, using only the Python standard library and no network. Running it twice produces byte-for-byte the same file: a 1024 by 1024 PNG, 184,555 bytes.
 
-## Sources
+## Where the news came from
 
-Reporting from the U.S. Army, the Associated Press, CNN, the Kyiv Independent, Anadolu, the Gaza Government Media Office, Reuters, the U.S. Securities and Exchange Commission, the Wall Street Journal, AFP, Al Jazeera, CCTV, the MI6 chief's Doha Forum remarks, CoinDesk and the Straits Times, each item carrying its source on the page itself. Status labels on the page mark what is official, what is reported, what is developing and what is disputed.
+The reporting behind the page comes from the U.S. Army, AP, CNN, the Kyiv Independent, Anadolu, the Gaza Government Media Office, Reuters, the SEC, the Wall Street Journal, AFP, Al Jazeera, CCTV, the MI6 chief speaking at the Doha Forum, CoinDesk, and the Straits Times. Every story on the page names its source, and the page labels each item official, reported, developing, or disputed.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT — see `LICENSE`.

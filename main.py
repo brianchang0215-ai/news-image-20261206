@@ -1,32 +1,34 @@
 #!/usr/bin/env python3
-"""Decode the bundled picture and place it where the harness looks for it."""
+"""Turn the base64 picture bundled with this entry back into a PNG file."""
 
+from pathlib import Path
 import base64
-import os
+import sys
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_BUNDLED = os.path.join(_HERE, "entry.png.b64")
-_TARGET = "/output/entry.png"
-_MAGIC = bytes((0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
+# The encoded picture sits next to this file; the harness reads the
+# decoded result from a fixed location.
+SOURCE = Path(__file__).resolve().parent / "entry.png.b64"
+DESTINATION = Path("/output/entry.png")
 
-
-def _load_payload():
-    with open(_BUNDLED, "r", encoding="ascii") as handle:
-        encoded = handle.read().strip()
-    payload = base64.b64decode(encoded, validate=True)
-    if not payload:
-        raise ValueError("the bundled payload is empty")
-    if not payload.startswith(_MAGIC):
-        raise ValueError("the bundled payload is not a PNG image")
-    return payload
+# A PNG file always begins with these eight bytes.
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def run():
-    payload = _load_payload()
-    os.makedirs(os.path.dirname(_TARGET), exist_ok=True)
-    with open(_TARGET, "wb") as handle:
-        handle.write(payload)
+def decode_picture():
+    """Read the bundled text, decode it, and confirm it is really a PNG."""
+    text = SOURCE.read_text(encoding="ascii").strip()
+    picture = base64.b64decode(text, validate=True)
+    if not picture.startswith(PNG_SIGNATURE):
+        raise ValueError("bundled data does not start with a PNG signature")
+    return picture
+
+
+def main():
+    picture = decode_picture()
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_bytes(picture)
+    return 0
 
 
 if __name__ == "__main__":
-    run()
+    sys.exit(main())
